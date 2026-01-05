@@ -15,29 +15,43 @@ fn main() {
 	    'L' => rotation_buffer.push('-'),
 	    '\n' => {
 		// 1. convert buffer to number
-		let rotation = rotation_buffer.parse::<i32>()
+		let mut rotation = rotation_buffer.parse::<i32>()
 		    .expect("Couldn't parse rotationBuffer into i32");
-		// 2. rotate dial with modulo 100
-		//    If a rotation is 100 the position doesn't change.
-		dial += rotation % 100;
-		// 3. handle overflow
-		if dial < 0
-		{
-		    dial = 100 + dial;
-		}
-		else if dial > 99
-		{
-		    dial = dial - 100;
-		}
-		// 4. if zero, increase zeroCount
-		if dial == 0
-		{
-		    zero_count += 1;
-		}
-		// 5. clear rotationBuffer
-		rotation_buffer.clear();
 
-		println!("The zero_count is {}, the current dial is set to {}", zero_count, dial);
+		// 2. loop as long as rotation is not 0
+		while rotation != 0
+		{
+		    // 3. rotate by 1 number and reduce rotation count
+		    if rotation < 0
+		    {
+			dial -= 1;
+			rotation += 1;
+		    }
+		    else
+		    {
+			dial += 1;
+			rotation -= 1;
+		    }
+
+		    // 4. handle overflow
+		    if dial < 0
+		    {
+			dial = 99;
+		    }
+		    else if dial > 99
+		    {
+			dial = 0;
+		    }
+
+		    // 5. check for zero
+		    if dial == 0
+		    {
+			zero_count += 1;
+		    }
+		}
+
+		// 6. clear rotationBuffer
+		rotation_buffer.clear();
 	    },
 	    'R' => (),
 	    _ => rotation_buffer.push(c)
